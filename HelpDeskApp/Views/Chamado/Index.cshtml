@@ -1,0 +1,133 @@
+﻿@using System.Linq
+
+@model IEnumerable<HelpDeskApp.Models.Chamado>
+
+@{
+    var urgentes = Model.Count(c => c.Prioridade == "Alta" && c.Resolvido == false);
+}
+
+
+<div class="container mt-4">
+    <h2>Fila de Chamados - FastLog TI</h2>
+
+    <h4 class="fw-bold btn btn-outline-danger" style="cursor: default">
+        Você tem @urgentes serviços urgentes
+    </h4>
+
+    <div class="mb-3">
+        <a asp-action="Criar" class="btn btn-primary fw-bold">Cadastrar</a>
+    </div>
+
+    <form method="get" asp-action="Index" class="mb-3">
+        <div class="d-flex gap-2">
+
+            <select name="filtro" class="form-select w-auto">
+
+                <option value="">Todos</option>
+
+                <option value="Alta"
+                        selected="@(ViewBag.Filtro == "Alta")">
+                    Urgentes
+                </option>
+
+                <option value="Media"
+                        selected="@(ViewBag.Filtro == "Media")">
+                    Moderados
+                </option>
+
+                <option value="Baixa"
+                        selected="@(ViewBag.Filtro == "Baixa")">
+                    Secundários
+                </option>
+
+            </select>
+
+            <button type="submit" class="btn btn-primary">
+                Filtrar
+            </button>
+
+        </div>
+    </form>
+
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Problema</th>
+                <th>Solicitante</th>
+                <th>Setor</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var chamado in Model)
+            {
+                var setor3 = "";
+                var cor = chamado.Resolvido ? "dark" :
+                chamado.Prioridade == "Alta" ? "danger" :
+                chamado.Prioridade == "Media" ? "warning" :
+                chamado.Prioridade == "Baixa" ? "success" : "dark";
+                @foreach (var setor in ViewBag.Setores)
+                {
+                    if (chamado.SetorId == setor.Id)
+                    {
+                        setor3 = setor.Nome;
+                    }
+                }
+                <tr>
+                    <td>@chamado.Id</td>
+
+                    <td class="btn btn-outline-@cor fw-bold" style="cursor: default">
+                        @chamado.Titulo
+                    </td>
+
+                    <td>@chamado.Solicitante</td>
+
+                    <td> @setor3</td>
+
+                    <td>@chamado.Prioridade</td>
+
+
+                    <td>
+                        @if (chamado.Resolvido)
+                        {
+                            <span class="badge bg-success">Concluído</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Aberto</span>
+                        }
+                    </td>
+
+                    <td class="d-flex gap-2">
+
+                        <!-- BOTÃO CONCLUIR -->
+                        @if (!chamado.Resolvido)
+                        {
+                            <form asp-action="Concluir" method="post">
+                                <input type="hidden" name="id" value="@chamado.Id" />
+                                <input type="hidden" name="resolvido" value="true" />
+                                <button type="submit" class="btn btn-secondary btn-sm">
+                                    Concluir
+                                </button>
+                            </form>
+                        }
+
+                        <!-- BOTÃO EXCLUIR -->
+                        <form asp-action="Excluir" method="post">
+                            <input type="hidden" name="id" value="@chamado.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Excluir
+                            </button>
+                        </form>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

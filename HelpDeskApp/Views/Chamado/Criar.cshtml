@@ -1,0 +1,44 @@
+﻿@using System.Linq
+@model HelpDeskApp.Models.ChamadoSetorViewModel
+
+
+<div class="container mt-4">
+    <h2>Novo Chamado</h2>
+
+    <form asp-action="Criar" method="post">
+        <div class="mb-3">
+            <label>Título</label>
+            <input asp-for="Titulo" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Solicitante</label>
+            <input asp-for="Solicitante" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Setor</label>
+            <select asp-for="SetorId" class="form-select">
+            @foreach (var setor in ViewBag.Setores)
+                {
+                    <option value="@setor.Id">@setor.Nome</option>
+                }
+
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Prioridade</label>
+            <select asp-for="Prioridade" class="form-select">
+                <option>Alta</option>
+                <option>Media</option>
+                <option>Baixa</option>
+            </select>
+        </div>
+
+        <input type="hidden" asp-for="Resolvido" value="false" />
+
+        <button type="submit" class="btn btn-info">
+            Concluir
+        </button>
+    </form>
+</div>

@@ -1,0 +1,90 @@
+﻿@* @model IEnumerable<HelpDeskApp.Models.Setor>
+
+
+<div class="container mt-4">
+    <h2>Setores empresariais - FastLog TI</h2>
+
+
+    <div class="mb-3">
+        <a asp-action="Criar" class="btn btn-primary fw-bold">Cadastrar</a>
+    </div>
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Localização</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var setor in Model)
+            {
+                <tr>
+                    <td>@setor.Id</td>
+
+                    <td>@setor.Nome</td>
+
+                    <td>@setor.Localizacao</td>
+
+                    <td class="d-flex gap-2">
+
+
+                        <!-- BOTÃO EXCLUIR -->
+                        <form asp-action="Excluir" method="post">
+                            <input type="hidden" name="id" value="@setor.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Excluir
+                            </button>
+                        </form>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div> *@
+
+@model IEnumerable<HelpDeskApp.Models.Setor>
+
+<div class="container mt-4">
+    <h2>Setores empresariais - FastLog TI</h2>
+
+    <div class="mb-3">
+        <a asp-action="Criar" class="btn btn-primary fw-bold">Cadastrar</a>
+    </div>
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Localização</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var setor in Model)
+            {
+                <tr>
+                    <td>@setor.Id</td>
+                    <td>@setor.Nome</td>
+                    <td>@setor.Localizacao</td>
+                    <td class="d-flex gap-2">
+                        <!-- BOTÃO EDITAR -->
+                        <a asp-action="FormEditar" asp-route-id="@setor.Id" class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <!-- BOTÃO EXCLUIR -->
+                        <form asp-action="Excluir" method="post">
+                            <input type="hidden" name="id" value="@setor.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Excluir
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

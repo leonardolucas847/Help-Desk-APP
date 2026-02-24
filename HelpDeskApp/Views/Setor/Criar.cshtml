@@ -1,0 +1,21 @@
+﻿@using System.Linq
+
+@model HelpDeskApp.Models.Setor
+
+<div class="container mt-4">
+    <h2>Criar Novos setores</h2>
+
+    <form asp-action="CriarSetor" method="post">
+        <div class="mb-3">
+            <label>Setor</label>
+            <input asp-for="Nome" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label>Localização</label>
+            <input asp-for="Localizacao" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-info">
+            Concluir
+        </button>
+    </form>
+</div>
